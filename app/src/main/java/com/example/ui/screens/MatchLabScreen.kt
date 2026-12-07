@@ -161,7 +161,7 @@ fun MatchLabScreen(
                                 onSelectVoicePreset = onSelectVoicePreset,
                                 onToggleThaiMode = onToggleThaiMode
                             )
-                            SystemOverlayAndAccessibilityCard(
+                             SystemOverlayAndAccessibilityCard(
                                 userLabel = userLabel,
                                 overlayRunning = overlayRunning,
                                 accessibilityEnabled = accessibilityEnabled,
@@ -176,6 +176,11 @@ fun MatchLabScreen(
                                 onSignOut = onSignOut
                             )
                             GamingBoosterConfigGuideCard(isTh = isTh)
+                            InGameSandboxCard(
+                                state = state,
+                                isTh = isTh,
+                                onFireTrigger = onFireTrigger
+                            )
                         }
                     }
                 }
@@ -186,6 +191,13 @@ fun MatchLabScreen(
                         isTh = isTh,
                         onRefreshTelemetry = onRefreshTelemetry,
                         onRunBoostSweep = onRunBoostSweep
+                    )
+                }
+                item {
+                    InGameSandboxCard(
+                        state = state,
+                        isTh = isTh,
+                        onFireTrigger = onFireTrigger
                     )
                 }
                 item {
