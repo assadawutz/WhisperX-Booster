@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "CloudProfile": {
+      "title": "CloudProfile",
+      "description": "Synced GT 50 Pro ROV trigger strategy and booster configuration owned by a signed-in player",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the ROV trigger strategy"
+        },
+        "heroName": {
+          "type": "string",
+          "description": "Target ROV hero names"
+        },
+        "role": {
+          "type": "string",
+          "description": "ROV hero role enum name"
+        },
+        "activeProfile": {
+          "type": "boolean",
+          "description": "Whether this profile is marked active on cloud"
+        },
+        "payloadJson": {
+          "type": "string",
+          "description": "Serialized JSON payload containing full booster, dual-stage trigger, recoil, and macro settings"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when cloud profile was first created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when cloud profile was last updated"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "heroName",
+        "role",
+        "activeProfile",
+        "payloadJson",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MatchSession": {
+      "title": "MatchSession",
+      "description": "Recorded GT 50 Pro ROV match telemetry session owned by a signed-in player",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player"
+        },
+        "profileName": {
+          "type": "string",
+          "description": "Trigger strategy name used in the match"
+        },
+        "heroName": {
+          "type": "string",
+          "description": "ROV hero played"
+        },
+        "avgFps": {
+          "type": "integer",
+          "description": "Average measured frame rate during the session"
+        },
+        "peakCpuTempC": {
+          "type": "number",
+          "description": "Peak CPU temperature in Celsius"
+        },
+        "peakGpuTempC": {
+          "type": "number",
+          "description": "Peak GPU temperature in Celsius"
+        },
+        "avgPingMs": {
+          "type": "integer",
+          "description": "Average network ping in milliseconds"
+        },
+        "triggerPressCount": {
+          "type": "integer",
+          "description": "Total L/R shoulder trigger presses recorded"
+        },
+        "durationSec": {
+          "type": "integer",
+          "description": "Session duration in seconds"
+        },
+        "readinessScore": {
+          "type": "integer",
+          "description": "Device readiness score at match time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when match session was recorded"
+        }
+      },
+      "required": [
+        "userId",
+        "profileName",
+        "heroName",
+        "avgFps",
+        "peakCpuTempC",
+        "peakGpuTempC",
+        "avgPingMs",
+        "triggerPressCount",
+        "durationSec",
+        "readinessScore",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/cloud_profiles/{profileId}": {
+      "schema": {
+        "$ref": "#/entities/CloudProfile"
+      },
+      "description": "Per-user synced GT 50 Pro ROV trigger strategies and booster configurations"
+    },
+    "/users/{userId}/match_sessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/MatchSession"
+      },
+      "description": "Per-user recorded GT 50 Pro ROV match telemetry history"
+    }
+  }
+}

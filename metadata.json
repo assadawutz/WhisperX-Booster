@@ -1,0 +1,6 @@
+{
+  "name": "WhisperX-Booster",
+  "description": "WhisperX-Booster elite competitive gaming booster, latency & DND controls, and L/R shoulder trigger mapping studio for ROV.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

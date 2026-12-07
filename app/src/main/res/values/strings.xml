@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">WhisperX-Booster</string>
+    <string name="nav_booster">Booster</string>
+    <string name="nav_triggers">L/R Triggers</string>
+    <string name="nav_profiles">ROV Loadouts</string>
+    <string name="nav_lab">Match Lab</string>
+    <string name="device_subtitle">WHISPERX PRO • ESPORTS NEURAL ENGINE</string>
+    <string name="hero_banner_desc">WhisperX Pro gaming smartphone with glowing L and R shoulder triggers</string>
+    <string name="rov_arena_desc">ROV tactical MOBA arena map backdrop</string>
+    <string name="performance_mode_title">Performance Mode</string>
+    <string name="performance_mode_desc">Locks GPU/CPU scheduling and 144Hz touch pipeline for sustained high FPS.</string>
+    <string name="network_priority_title">Network Priority</string>
+    <string name="network_priority_desc">Prioritizes ROV game packets and stabilizes Wi-Fi + 5G latency.</string>
+    <string name="dnd_mode_title">Do Not Disturb</string>
+    <string name="dnd_mode_desc">Blocks heads-up banners and incoming calls during ranked matches.</string>
+    <string name="dnd_grant_access">Grant DND Access</string>
+    <string name="dnd_policy_active">System DND Policy Active</string>
+    <string name="triggers_title">L/R Shoulder Trigger Studio</string>
+    <string name="triggers_subtitle">Drag targets onto ROV controls or snap to skill buttons</string>
+    <string name="test_left_trigger">FIRE L</string>
+    <string name="test_right_trigger">FIRE R</string>
+    <string name="new_profile_label">New Loadout</string>
+    <string name="accessibility_service_description">Optional WhisperX-Booster trigger mapper: translates physical shoulder or volume trigger presses into coordinate taps and macro gestures over active games when explicitly enabled.</string>
+</resources>

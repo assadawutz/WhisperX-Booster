@@ -1,0 +1,99 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && !id.matches('.*[/\\\\].*')
+        && id != '.'
+        && id != '..';
+    }
+
+    function isValidCloudProfile(data, userId) {
+      return data.keys().hasOnly([
+          'userId', 'name', 'heroName', 'role', 'activeProfile',
+          'payloadJson', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'userId', 'name', 'heroName', 'role', 'activeProfile',
+          'payloadJson', 'createdAt', 'updatedAt'
+        ])
+        && data.userId == userId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.heroName is string && data.heroName.size() >= 1 && data.heroName.size() <= 80
+        && data.role is string && data.role in ['MARKSMAN', 'ASSASSIN', 'MAGE', 'FIGHTER', 'ROAM']
+        && data.activeProfile is bool
+        && data.payloadJson is string && data.payloadJson.size() >= 2 && data.payloadJson.size() <= 16000
+        && data.createdAt is timestamp && data.createdAt <= request.time
+        && data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidMatchSession(data, userId) {
+      return data.keys().hasOnly([
+          'userId', 'profileName', 'heroName', 'avgFps', 'peakCpuTempC',
+          'peakGpuTempC', 'avgPingMs', 'triggerPressCount', 'durationSec',
+          'readinessScore', 'createdAt'
+        ])
+        && data.keys().hasAll([
+          'userId', 'profileName', 'heroName', 'avgFps', 'peakCpuTempC',
+          'peakGpuTempC', 'avgPingMs', 'triggerPressCount', 'durationSec',
+          'readinessScore', 'createdAt'
+        ])
+        && data.userId == userId
+        && data.profileName is string && data.profileName.size() >= 1 && data.profileName.size() <= 80
+        && data.heroName is string && data.heroName.size() >= 1 && data.heroName.size() <= 80
+        && data.avgFps is int && data.avgFps >= 1 && data.avgFps <= 240
+        && data.peakCpuTempC is number && data.peakCpuTempC >= 15.0 && data.peakCpuTempC <= 95.0
+        && data.peakGpuTempC is number && data.peakGpuTempC >= 15.0 && data.peakGpuTempC <= 95.0
+        && data.avgPingMs is int && data.avgPingMs >= 0 && data.avgPingMs <= 2000
+        && data.triggerPressCount is int && data.triggerPressCount >= 0 && data.triggerPressCount <= 50000
+        && data.durationSec is int && data.durationSec >= 1 && data.durationSec <= 14400
+        && data.readinessScore is int && data.readinessScore >= 0 && data.readinessScore <= 100
+        && data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId} {
+      match /cloud_profiles/{profileId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidId(profileId)
+          && isValidCloudProfile(request.resource.data, userId);
+        allow update: if isOwner(userId)
+          && isValidId(profileId)
+          && request.resource.data.userId == resource.data.userId
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'name', 'heroName', 'role', 'activeProfile', 'payloadJson', 'updatedAt'
+          ])
+          && isValidCloudProfile(request.resource.data, userId);
+        allow delete: if isOwner(userId);
+      }
+
+      match /match_sessions/{sessionId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidId(sessionId)
+          && isValidMatchSession(request.resource.data, userId);
+        allow update: if false;
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
